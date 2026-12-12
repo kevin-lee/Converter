@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: coursier/cache-action@v6.4
-      - uses: coursier/setup-action@v1
+      - uses: coursier/setup-action@v3.1.1
         with:
           # Java 17 is the minimum for sbt 2.x, which the Scala 3 axis builds the plugin for
           jvm: temurin:17
