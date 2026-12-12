@@ -1,6 +1,9 @@
 import scala.sys.process.stringToProcess
 
-lazy val latestTag = "git tag -l --sort=committerdate".!!.linesIterator.toVector.last.drop( /* 'v' */ 1)
+/* A fresh fork or a shallow clone has no tags. Fall back to the version instead of failing to load the build. */
+lazy val latestTag =
+  "git tag -l --sort=committerdate".!!.linesIterator.toVector.lastOption
+    .fold("0.0.0")(_.drop( /* 'v' */ 1))
 
 ThisBuild / libraryDependencySchemes ++= Seq(
   "org.scala-lang.modules" %% "scala-xml" % VersionScheme.Always,
@@ -185,9 +188,13 @@ lazy val sbt2 = "2.0.8"
 
 lazy val baseSettings: Project => Project =
   _.settings(
-    organization := "org.scalablytyped.converter",
+    /* This is an unofficial fork of https://github.com/ScalablyTyped/Converter, published under its own groupId. */
+    organization := "io.kevinlee.scalablytyped",
     licenses += ("GPL-3.0", url("https://opensource.org/licenses/GPL-3.0")),
-    homepage := Some(url("https://github.com/ScalablyTyped/Converter")),
+    homepage := Some(url("https://github.com/kevin-lee/Converter")),
+    scmInfo := Some(
+      ScmInfo(url("https://github.com/kevin-lee/Converter"), "scm:git:git@github.com:kevin-lee/Converter.git"),
+    ),
     developers := List(
       Developer(
         "oyvindberg",
@@ -195,8 +202,13 @@ lazy val baseSettings: Project => Project =
         "elacin@gmail.com",
         url("https://github.com/oyvindberg"),
       ),
+      Developer(
+        "kevin-lee",
+        "Kevin Lee",
+        "kevin.code@kevinlee.io",
+        url("https://github.com/kevin-lee"),
+      ),
     ),
-    pgpSigningKey := Some("09F57892D4DDA4C1978EFFE73C9C9849E1D67841"),
     scalaVersion := scala212,
     crossScalaVersions := Seq(scala212, scala3),
     scalacOptions ~= (_.filterNot(Set("-Ywarn-unused:imports", "-Ywarn-unused:params", "-Xfatal-warnings"))),
