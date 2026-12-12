@@ -47,7 +47,7 @@ jobs:
 
       - uses: coursier/setup-action@v3.1.1
         with:
-          jvm: adoptium:1.21.0.1
+          jvm: temurin:21
           apps: sbt
 
       - name: Get tests folder sha
@@ -92,7 +92,7 @@ jobs:
 
       - uses: coursier/setup-action@v3.1.1
         with:
-          jvm: adoptium:1.21.0.1
+          jvm: temurin:21
           apps: sbt
 
       - uses: actions/setup-node@v4
@@ -131,7 +131,7 @@ jobs:
 #
 #      - uses: coursier/setup-action@v3.1.1
 #        with:
-#          jvm: adoptium:1.21.0.1
+#          jvm: temurin:21
 #          apps: sbt
 #
 #      - name: Run scripted
